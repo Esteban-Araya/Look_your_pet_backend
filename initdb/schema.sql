@@ -1,0 +1,29 @@
+CREATE TABLE IF NOT EXISTS Users(
+    id SERIAL PRIMARY KEY,
+    encrypted_code VARCHAR(255) NOT NULL, 
+    username VARCHAR(50) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS Publication(
+    id SERIAL PRIMARY KEY,
+    id_user INTEGER NOT NULL,
+    content VARCHAR(5000) NOT NULL,
+    latitude NUMERIC(9, 6) NOT NULL,   
+    longitude NUMERIC(9, 6) NOT NULL,  
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_user FOREIGN KEY (id_user) REFERENCES Users(id) ON DELETE CASCADE
+
+);
+
+CREATE TABLE IF NOT EXISTS Photo (
+    id SERIAL PRIMARY KEY,
+    id_publication INTEGER NOT NULL,
+    link TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_publication FOREIGN KEY (id_publication) REFERENCES Publication(id) ON DELETE CASCADE
+);
+
+
